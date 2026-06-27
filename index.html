@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <title>편한길 길찾기</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=directions2" />
+  </head>
+  <body>
+    <main class="directions-shell">
+      <aside class="directions-panel" aria-label="길찾기 검색과 결과">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Directions</p>
+            <h1>편한길</h1>
+          </div>
+          <button class="icon-button" id="useCurrentLocation" type="button" title="현재 위치" aria-label="현재 위치">◎</button>
+        </header>
+
+        <nav class="mode-tabs" aria-label="이동 수단">
+          <button class="mode-tab is-active" type="button" data-mode="transit">대중교통</button>
+          <button class="mode-tab" type="button" data-mode="car">자동차</button>
+          <button class="mode-tab" type="button" data-mode="walk">도보</button>
+          <button class="mode-tab" type="button" data-mode="bike">자전거</button>
+        </nav>
+
+        <form class="route-search" id="routeForm">
+          <div class="point-list">
+            <div class="point-marker">
+              <span class="dot start"></span>
+              <span class="point-line"></span>
+              <span class="dot end"></span>
+            </div>
+            <div class="point-fields">
+              <label>
+                <span>출발지</span>
+                <select id="originInput" name="origin"></select>
+              </label>
+              <label>
+                <span>도착지</span>
+                <select id="destinationInput" name="destination"></select>
+              </label>
+            </div>
+            <button class="swap-button" id="swapButton" type="button" title="출발지와 도착지 바꾸기" aria-label="출발지와 도착지 바꾸기">⇅</button>
+          </div>
+
+          <div class="time-row">
+            <select id="timeMode" aria-label="시간 조건">
+              <option value="now">지금 출발</option>
+              <option value="depart">출발 시간 지정</option>
+              <option value="arrive">도착 시간 지정</option>
+              <option value="last">막차 기준</option>
+            </select>
+            <button class="primary-button" type="submit">길찾기</button>
+          </div>
+
+          <p class="api-status" id="apiStatus">API 연결 전: 샘플 경로를 보여주고 있어요.</p>
+        </form>
+
+        <section class="quick-row" aria-label="빠른 목적지">
+          <button type="button" data-destination="home">집</button>
+          <button type="button" data-destination="work">회사</button>
+          <button type="button" data-destination="seoul">서울역</button>
+        </section>
+
+        <section class="option-strip" aria-label="정렬 기준">
+          <button class="filter is-active" type="button" data-filter="balanced">추천순</button>
+          <button class="filter" type="button" data-filter="fast">최단시간</button>
+          <button class="filter" type="button" data-filter="fewTransfer">최소환승</button>
+          <button class="filter" type="button" data-filter="lessWalk">최소도보</button>
+          <button class="filter" type="button" data-filter="lastTrain">막차안전</button>
+        </section>
+
+        <section class="result-section">
+          <div class="section-heading">
+            <h2>경로</h2>
+            <span id="resultCount">0개</span>
+          </div>
+          <div class="route-list" id="routeList"></div>
+        </section>
+      </aside>
+
+      <section class="map-stage" aria-label="지도와 경로 상세">
+        <div class="map-toolbar">
+          <div>
+            <p id="routeSummary">출발지에서 도착지까지</p>
+            <strong id="selectedRouteName">경로를 불러오는 중</strong>
+          </div>
+          <div class="toolbar-actions">
+            <button class="ghost-button" id="refreshButton" type="button">새로고침</button>
+          </div>
+        </div>
+
+        <div class="map-canvas" aria-label="경로 미리보기">
+          <div class="map-grid"></div>
+          <div class="river"></div>
+          <div class="road road-a"></div>
+          <div class="road road-b"></div>
+          <div class="road road-c"></div>
+          <div class="district district-a">마포</div>
+          <div class="district district-b">용산</div>
+          <div class="district district-c">강남</div>
+          <div class="route-shape">
+            <span class="walk-shape walk-start"></span>
+            <span class="transit-shape subway-shape"></span>
+            <span class="transit-shape bus-shape"></span>
+            <span class="walk-shape walk-end"></span>
+          </div>
+          <div class="pin pin-origin"><span></span>출발</div>
+          <div class="pin pin-transfer"><span></span>환승</div>
+          <div class="pin pin-dest"><span></span>도착</div>
+        </div>
+
+        <aside class="detail-panel">
+          <div class="detail-topline">
+            <div>
+              <p class="eyebrow">Route detail</p>
+              <h2 id="detailTitle">경로를 선택해 주세요</h2>
+            </div>
+            <span id="detailBadge">대기</span>
+          </div>
+          <div class="stats" id="detailStats"></div>
+          <div class="segment-bar" id="segmentBar"></div>
+          <ol class="timeline" id="routeSteps"></ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="app.js?v=directions2"></script>
+  </body>
+</html>

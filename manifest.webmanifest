@@ -1,0 +1,9 @@
+{
+  "name": "편한길",
+  "short_name": "편한길",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#f5f7fb",
+  "icons": []
+}
